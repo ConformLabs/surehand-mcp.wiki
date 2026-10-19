@@ -125,7 +125,7 @@ tab). Screens opened from the panel's menu go **Back** to it.
 
 | Item | What it does |
 |---|---|
-| **Shell commands in scripts: Allowed / Off** | Whether scripts may call `system.callSystem`. **No** refuses such scripts before they run. A safeguard, not a sandbox: scripts can still read and write files. Stored as `permissions.allowShell`. |
+| **Shell commands in scripts: Allowed / Off** | Whether scripts may call `system.callSystem`. **Off** refuses such scripts before they run. A safeguard, not a sandbox: scripts can still read and write files. Stored as `permissions.allowShell`. |
 | **Tools the AI sees: Core (faster) / All tools** | How many tools are sent to the AI app up front. Restart the AI app to apply. See [What the AI can do](What-the-AI-can-do#core-tools-and-all-tools). Stored as `toolProfile`. |
 | **Connect an AI app…** | Set up or remove AI apps, start ChatGPT on the web, copy the settings for other apps. See [Connecting AI apps](Connecting-AI-apps). |
 | **Checkpoints…** | Safety copies of the open project: **Save one now**, **Compare with now**, **Open a copy**. See [Checkpoints](Checkpoints). |

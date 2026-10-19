@@ -55,7 +55,7 @@ only counts for the request on screen, and **Enter never allows**. See [Approval
 |---|---|---|
 | **Ask** mode | Every change and every script waits for your Allow / Deny, with the exact code | Reading the project isn't held. |
 | **Read-only** mode | Editing tools are refused; scripts that change the project are undone; some calls are refused before they run | A text check; a call assembled at runtime gets past it, and is then undone and reported. Files written by a script are not undone. See [What the AI can do](What-the-AI-can-do#read-only-mode). |
-| **Shell commands in scripts: No** | Scripts that call `system.callSystem` are refused before they run | A script can still read and write files. |
+| **Shell commands in scripts: Off** | Scripts that call `system.callSystem` are refused before they run | A script can still read and write files. |
 | Settings file unreadable | Changes are refused (fails closed) | — |
 
 ## What is out of scope

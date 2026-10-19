@@ -70,7 +70,7 @@ Order of precedence: `--tools`, then `SUREHAND_AE_TOOLS`, then `toolProfile`, th
 run shell commands through `system.callSystem`. Surehand's guardrails:
 
 - **Ask** mode shows you every script before it runs. See [Approvals](Approvals).
-- **☰ › Shell commands in scripts › No** refuses scripts that call `system.callSystem`.
+- **☰ › Shell commands in scripts › Off** refuses scripts that call `system.callSystem`.
 - **Read-only** mode refuses edits and undoes changes (below).
 - Every script is in the [activity log](Settings-and-files#activity-log) with its full code.
 
