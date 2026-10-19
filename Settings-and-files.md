@@ -53,7 +53,7 @@ why. Fix the file, or re-run the installer, which keeps a good file as it is.
 | `bridgePort` | number | 8765 | First port the bridge in After Effects tries; it takes the first free one of the next 10. Restart After Effects and the AI app after changing it. | — |
 | `httpPort` | number | 8766 | Port of the HTTP server (`--http`, ChatGPT on the web). | — |
 | `permissions.mode` | `"full"`, `"ask"`, `"read-only"` | `"full"` | What the AI may do. | Panel: **What the AI may do** |
-| `permissions.allowShell` | true / false | true | Whether scripts may call `system.callSystem`. | Panel: **☰ › AI may run shell commands** |
+| `permissions.allowShell` | true / false | true | Whether scripts may call `system.callSystem`. | Panel: **☰ › Shell commands in scripts** |
 | `toolProfile` | `"core"`, `"full"`, or `"core,<tool>,<tool>"` | `"core"` | Which tools are sent to the AI app up front. Restart the AI app. | Panel: **☰ › Tools the AI sees** |
 | `changeReport` | true / false | true | The change list after each edit. | — |
 | `updateCheck` | true / false | true | Check GitHub for a new version, at most once a day. | — |

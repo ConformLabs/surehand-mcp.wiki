@@ -20,7 +20,7 @@ or `node ~/.surehand/ae/server/surehand-ae.mjs selftest`). Every failed line say
 | "The user denied this change in After Effects" | Someone clicked **Deny** (or pressed **Esc**). Nothing ran. |
 | "No one approved this change … within 10 minutes" | Ask mode is on and nobody answered. Nothing ran. Switch to Full, or answer the requests. |
 | "Surehand MCP is in read-only mode" | The panel is set to **Read-only**. Switch **What the AI may do** to **Full** or **Ask**. |
-| "Shell commands (system.callSystem) are disabled" | **☰ › AI may run shell commands › Yes**, if you want to allow them. |
+| "Shell commands (system.callSystem) are disabled" | **☰ › Shell commands in scripts › Yes**, if you want to allow them. |
 | Scripts can't write files or use the network | In After Effects: **Settings › Scripting & Expressions › Allow Scripts to Write Files and Access Network**. Surehand's own tools and previews work without it. |
 | Preflight: "ffmpeg isn't installed, so the file checks didn't run" | Let the AI download it once (it asks you), or install it yourself: `brew install ffmpeg` (Mac), `winget install ffmpeg` (Windows). Or set `ffmpegPath` in `config.json`. In Read-only mode it never downloads. See [Preflight](Preflight#ffmpeg). |
 | Preflight says **INCOMPLETE** | A check you asked for couldn't run. The report lists which and why (no ffmpeg, an RGB file for legal range, an older After Effects for text overflow or glyphs). |

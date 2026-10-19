@@ -16,10 +16,11 @@ work: the bridge that connects After Effects to the AI starts by itself with Aft
 | Part | What it shows |
 |---|---|
 | Status (top) | The connection, with a green, amber or grey tile. See [Status](#status). |
-| Pause button (top right) | **Pause AI**. Turns into **Resume** while paused. See [Pause AI](#pause-ai). |
+| **Pause** (top right) | **Pause AI**. Turns into **Resume** while paused. See [Pause AI](#pause-ai). |
+| **☰** (top right) | The panel's menu: connect apps, checkpoints, history, settings and help. See [The ☰ menu](#the--menu). |
 | **What the AI may do** | The mode: **Full**, **Ask** or **Read-only**, with one line saying what it means. |
 | Approval card | Only in Ask mode, while a change waits for you. See [Approvals](Approvals). |
-| Feed | The latest things the AI did, newest first, and background renders in progress. |
+| Feed | The latest things the AI did, newest first, and background renders in progress. **All activity ›** below it opens the full history. |
 | Footer | Your After Effects version, and the Surehand version. Click the version for **Updates**. It reads **· update ready** when a newer release is out. |
 
 ## Status
@@ -30,7 +31,12 @@ work: the bridge that connects After Effects to the AI starts by itself with Aft
 | **No AI app connected** (grey) | No AI app has used Surehand yet. The panel offers to set one up. |
 | **Waiting for you** (green) | In Ask mode, a change waits for Allow or Deny. With more than one: **· n requests**. |
 | **AI paused** (amber) | You paused the AI. |
-| **Bridge not running**, **Bridge problem: …**, **Token mismatch: re-run the installer**, **Settings file can't be read: …** (grey) | Something is wrong. See [Troubleshooting](Troubleshooting). |
+| **Connecting to After Effects…** (grey) | The panel just opened and the bridge is still starting (a few seconds). |
+| **Not connected to After Effects**, **Bridge problem: …**, **Token mismatch: re-run the installer**, **Settings file can't be read: …** (grey) | Something is wrong. The panel shows a **Test the connection** button, and [Troubleshooting](Troubleshooting) has more. |
+
+While After Effects runs a long script, the whole panel (like the rest of After Effects) waits until it is done. That
+is normal: the panel doesn't report a problem for it. If After Effects keeps a call waiting because it is busy or
+shows a dialog, a row above the feed says so.
 
 When no AI app is connected yet, the panel shows a line such as "Claude Desktop isn't set up yet." with a
 **Set it up** button. After setting up, restart that app.
@@ -79,11 +85,12 @@ The feed lists what the AI did, newest first: 7 items in the default layout, 6 w
 | Green diamond | A change to the project |
 | Check mark | A proof that passed (**Proven identical**, **Preflight passed**) |
 | Red mark | A problem: a failed call, **Not identical**, **Preflight: n problems**, **Preflight incomplete** |
+| Amber circle | **Not run**: you stopped it (Pause, Deny, Read-only mode, shell commands off) or no one answered within 10 minutes. Not a failure. |
 | Eye (grey) | The AI only looked |
 | Progress bar | A background render in progress, with percent (and time left in the wide layout) |
 
-For the newest item, **Details** shows the change list (or the script and its result). The full history is under
-**☰ › Activity history…**.
+Click any row for what happened: the change list, or the script and its result. Several looks in a row are one
+row (**Looked at the project**). The full history is under **☰ › Activity history**.
 
 ### Undo in the feed
 
@@ -113,19 +120,20 @@ The minimum panel size is 240 × 200 px.
 
 ## The ☰ menu
 
-The panel menu is After Effects' own flyout menu (☰ at the top right of the panel).
+Click **☰** in the panel's header. The same items are in After Effects' own panel menu (the ☰ next to the panel's
+tab). Screens opened from the panel's menu go **Back** to it.
 
 | Item | What it does |
 |---|---|
-| **AI may run shell commands: Yes / No** | Whether scripts may call `system.callSystem`. **No** refuses such scripts before they run. A safeguard, not a sandbox: scripts can still read and write files. Stored as `permissions.allowShell`. |
+| **Shell commands in scripts: Allowed / Off** | Whether scripts may call `system.callSystem`. **No** refuses such scripts before they run. A safeguard, not a sandbox: scripts can still read and write files. Stored as `permissions.allowShell`. |
 | **Tools the AI sees: Core (faster) / All tools** | How many tools are sent to the AI app up front. Restart the AI app to apply. See [What the AI can do](What-the-AI-can-do#core-tools-and-all-tools). Stored as `toolProfile`. |
 | **Connect an AI app…** | Set up or remove AI apps, start ChatGPT on the web, copy the settings for other apps. See [Connecting AI apps](Connecting-AI-apps). |
 | **Checkpoints…** | Safety copies of the open project: **Save one now**, **Compare with now**, **Open a copy**. See [Checkpoints](Checkpoints). |
 | **Activity history…** | Every call, grouped by day. Search layers, comps and tools; filter **All / Changes / Problems**; click an entry for what changed. **Open log file** shows `activity.jsonl`. Shows up to 300 entries at a time. |
 | **Test the connection** | Runs the same checks as **2. Test Installation** and shows "n of n checks passed". A failed connection to an AI app has a **Fix** button. **Run again** repeats it. |
 | **Copy diagnostics** | Copies a report for a bug report: versions, paths, settings (the token is replaced by its length), bridge status and the last 15 calls. |
-| **Check for updates…** | The **Updates** screen. See [Upgrading](Upgrading#updating-within-14). |
-| **About & help…** | Version, links to help and to report a problem. |
+| **Updates** | The **Updates** screen. Click **once a day** next to "Check automatically" to turn the daily check off (or on). See [Upgrading](Upgrading#updating-within-14). |
+| **About & help** | Version, links to this wiki and to report a problem. |
 
 The ☰ screens slide over the feed. **Back** (or **Esc**) returns.
 
