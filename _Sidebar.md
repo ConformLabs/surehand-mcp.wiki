@@ -11,6 +11,7 @@
 - [The Surehand panel](The-Surehand-panel)
 - [Approvals](Approvals)
 - [What the AI can do](What-the-AI-can-do)
+- [Precision tools](Precision-tools)
 - [Checkpoints](Checkpoints)
 - [Proven edits](Proven-edits)
 - [Project history](Project-history)

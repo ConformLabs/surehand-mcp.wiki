@@ -140,6 +140,11 @@ change (at most once, checked with a temporary undo marker), and reported if the
 as `"scriptFolders": ["/path/to/scripts"]` in `config.json`, with each script's description from its header
 comment. `ae_run_script_file` runs one, with arguments.
 
+## Precision tools
+
+Keyframe tables in frames, exact ease copying and audits, retiming on whole frames, layout from measured bounds,
+finding files and exporting stills: see [Precision tools](Precision-tools).
+
 ## Seeing and measuring
 
 - `ae_render_frame`: one frame as an image. It can zoom into a region, render only some layers, show transparency
