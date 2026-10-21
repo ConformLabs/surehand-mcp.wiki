@@ -10,7 +10,7 @@ inside After Effects, see [Chat in After Effects](Chat-in-After-Effects).
 
 In every app the server is called **`surehand-ae`**.
 
-Step-by-step guides with screenshots for each app are on the website: [Claude](https://conformlabs.co/surehand/claude/),
+Step-by-step guides for each app are on the website: [Claude](https://conformlabs.co/surehand/claude/),
 [ChatGPT and Codex](https://conformlabs.co/surehand/chatgpt/), [Cursor](https://conformlabs.co/surehand/cursor/),
 [VS Code](https://conformlabs.co/surehand/vs-code/), [Windsurf](https://conformlabs.co/surehand/windsurf/),
 [LM Studio](https://conformlabs.co/surehand/lm-studio/).
