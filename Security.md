@@ -83,6 +83,14 @@ See [ChatGPT on the web](ChatGPT-on-the-web).
 The HTTP server (`--http`) requires the token, as an `Authorization: Bearer` header or as the last part of the
 address (`/mcp/<token>`). `--no-auth` turns that off; never use it with a tunnel.
 
+## Chat in After Effects
+
+The panel's chat runs Codex, Claude Code or Antigravity on its own sign-in: Surehand never stores or handles an API
+key or a sign-in. The agent's calls are ordinary AI calls, so the mode, approvals, Pause and the activity log apply.
+The agent's shell, file edits and web access are switched off or not allowed for the chat. Antigravity's settings
+get one Surehand entry and one allow rule only after you click **Connect** (with a backup first); **Disconnect** and
+the uninstaller remove them. See [Chat in After Effects](Chat-in-After-Effects).
+
 ## Signed software
 
 | Part | How it is signed |
@@ -99,7 +107,7 @@ address (`/mcp/<token>`). `--no-auth` turns that off; never use it with a tunnel
 | Node.js 22 (zip launchers) | Only if no Node.js is found | SHA-256 from nodejs.org's `SHASUMS256.txt` |
 | Server updates | When you click **Update now** or run `update` | The SHA-256 GitHub publishes for the release file; the new server must start and report the expected version before it replaces the old one |
 | FFmpeg 9.0.2 (Preflight) | Only after you agree (and approve it in Ask mode; never in Read-only mode) | A SHA-256 pinned in Surehand's source; must report the expected version |
-| Update check | At most once a day, unless turned off | Reads the latest release's version from GitHub; installs nothing |
+| Update check | At most once a day, unless turned off | Reads the latest release's version from GitHub (pre-releases too, only with **Beta updates** on); installs nothing |
 
 Updates come only from the official release of
 [ConformLabs/surehand-mcp](https://github.com/ConformLabs/surehand-mcp/releases).

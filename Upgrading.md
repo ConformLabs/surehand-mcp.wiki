@@ -14,7 +14,11 @@ Use any 1.4 installer: the Mac `.pkg`, the Windows Setup `.exe`, or **1. Install
 2. Restart your AI apps.
 
 Once 1.4.0 is the latest release, 1.3's own updater (**Update** in the AE MCP panel, or `ae-mcp update`) also
-installs it. 1.4 beta versions are GitHub pre-releases: no updater offers them, so install a beta with an installer.
+installs it: the release carries the server under the name 1.3's updater downloads. 1.4 beta versions are GitHub
+pre-releases, which 1.3's updater doesn't offer, so install a beta with an installer.
+
+Your access token is kept, so a ChatGPT connector URL keeps working. The upgrade has been tested from 1.3.4, and as a
+fresh install, on macOS and Windows 11 with After Effects 2025 and 2026.
 
 ### What changes
 
@@ -67,13 +71,17 @@ that time, `~/.aemcp` keeps:
 The 1.4 server accepts the old extension's token in the meantime. Settings the 1.3 panel saves in
 `~/.aemcp/config.json` during this time are picked up later. Restart After Effects once to load the 1.4 extension.
 
+If the AI calls After Effects before that restart and the old panel turns the call down, the AI is told "After
+Effects is still running the previous Surehand panel (v1.3.4). Restart After Effects to finish the update." That is
+all it takes: no need to re-run the installer.
+
 Uninstalling 1.4 removes these compatibility files as well. Files of yours that stayed in `~/.aemcp` are kept.
 
 ### Backups of AI app settings
 
 Before any AI app's settings file is changed, a backup is made next to it: the very first original as
 `<file>.surehand.bak` (or the `<file>.aemcp.bak` 1.3 already made), plus a timestamped
-`<file>.surehand-<time>.bak` for every change, the newest five kept. A settings file that can't be read is left
+`<file>.surehand-<time>.bak` for every change, the newest three kept. A settings file that can't be read is left
 alone and reported, never overwritten.
 
 ### Claude Desktop extension (.mcpb)
@@ -83,9 +91,14 @@ The 1.4 `.mcpb` is a new extension to Claude Desktop, named Surehand MCP. After 
 
 ### What 1.3 users see differently
 
-Until you upgrade, the 1.3 panel (**AE MCP**) has no Pause AI, no approval pop-up, no ☰ screens (Connect,
-Checkpoints, Activity history, Updates) and no Undo in its feed. Proven edits, project history, X-ray and Preflight
-are new in 1.4, as are the `.pkg` and Setup `.exe` installers.
+Until you upgrade, the 1.3 panel (**AE MCP**) has no Pause AI, no approval pop-up, no ☰ screens (Chat, Connect,
+Checkpoints, Activity history, Updates, Settings) and no Undo in its feed. New in 1.4 as well:
+[proven edits](Proven-edits), [precomp surgery](Precomp-surgery), [project history](Project-history),
+[X-ray](Project-X-ray), [Preflight](Preflight), the [stress test](Stress-test),
+[versions, localization and reformat](Versions-localization-and-reformat),
+[render profile, handoff and farms](Render-speed-handoff-and-farms), [chat in After Effects](Chat-in-After-Effects),
+[in-chat views](In-chat-views), the [skills](Connecting-AI-apps#skills), VS Code, Windsurf / Devin Desktop and LM
+Studio support, and the signed `.pkg` and Setup `.exe` installers.
 
 ## Updating within 1.4
 
@@ -95,7 +108,8 @@ are new in 1.4, as are the `.pkg` and Setup `.exe` installers.
 - **Claude Desktop extension:** install the new `Surehand-MCP.mcpb` from the release page.
 - **Or** run the newer installer over the old one.
 
-Then restart After Effects and your AI apps.
+Then restart After Effects and your AI apps. Until After Effects restarts, the panel shows **Restart After Effects
+to finish the update**, and an AI call that reaches the previous panel says the same. Restarting is all it takes.
 
 What the updater does:
 
@@ -108,7 +122,14 @@ What the updater does:
 If any check fails, nothing is replaced.
 
 The check for new versions asks GitHub at most once a day. Turn it off with `"updateCheck": false` in
-`config.json` or `SUREHAND_AE_NO_UPDATE_CHECK=1`. Pre-releases (betas) are never offered.
+`config.json` or `SUREHAND_AE_NO_UPDATE_CHECK=1`.
+
+### Beta updates
+
+Pre-releases are offered only when you ask for them: **☰ › Settings › Beta updates › On** in the panel,
+`surehand-ae update --channel beta`, or `"updateChannel": "beta"` in `config.json`. You are then offered the newest of
+the betas and the stable releases, checked and installed the same way. Turning it off (`--channel stable`) never goes
+back to an older version: a newer beta stays until a newer stable release is out.
 
 The server also checks the After Effects extension every time it starts, and installs or updates it if needed.
 After Effects only loads a new extension when it starts, hence the restart.

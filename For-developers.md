@@ -152,7 +152,8 @@ npm run release -- 1.4.0 --notes notes.md
 Nothing is pushed until everything local has passed. If the PR's CI fails, `main` is untouched and nothing is
 published. Run it from a clean `main` that matches `origin/main`.
 
-A pre-release version (`1.4.0-beta.1`) becomes a GitHub pre-release, which `surehand-ae update` ignores. `--draft`
+A pre-release version (`1.4.0-beta.1`) becomes a GitHub pre-release, which `surehand-ae update` offers only on the
+beta channel (`--channel beta`, or **Beta updates** in the panel). `--draft`
 creates a draft release.
 
 ## CI
@@ -178,7 +179,7 @@ node ~/.surehand/ae/server/surehand-ae.mjs <command>
 |---|---|
 | *(none)* | The MCP server over stdio. `--tools core\|full` picks the tool profile. |
 | `--http [--port 8766] [--host 127.0.0.1] [--no-auth]` | The MCP server over Streamable HTTP at `/mcp` (token required). |
-| `install [--skip-clients] [--no-claude-desktop\|--no-claude-code\|--no-cursor\|--no-codex]` | Install the server and extension; connect AI apps. |
+| `install [--skip-clients] [--no-<app>]` | Install the server and extension; connect AI apps (`--no-claude-desktop`, `--no-vscode`…). |
 | `uninstall [--keep-config] [--all]` | Uninstall; keeps checkpoints and files that aren't Surehand's unless `--all`. |
 | `selftest [--full]` | Check the installation (and with `--full`, every major tool). |
 | `test --json` | The quick self-test as JSON (the panel's Connection test). |
@@ -186,9 +187,12 @@ node ~/.surehand/ae/server/surehand-ae.mjs <command>
 | `activity [n]` | The last n tool calls (default 30). |
 | `chatgpt [--local]` | HTTP server and public tunnel for ChatGPT on the web, in the terminal; Ctrl+C stops it. |
 | `chatgpt --background\|--status\|--stop [--json]` | The same in the background (the panel's ChatGPT screen). *1.4 beta.* |
-| `update [--json]`, `update --check [--json]` | Install the latest release; or only report. |
+| `update [--json]`, `update --check [--json]` | Install the latest release; or only report. `--channel beta\|stable` also sets the update channel. |
 | `clients [--json]` | The AI apps on this computer and whether they are connected. |
-| `connect <app> [--json]`, `disconnect <app> [--json]` | `claude-desktop`, `claude-code`, `codex`, `cursor`. |
+| `connect <app> [--json]`, `disconnect <app> [--json]` | `claude-desktop`, `claude-code`, `codex`, `cursor`, `vscode`, `windsurf`, `lm-studio`. |
+| `skills [--json]`, `skills install\|uninstall [--json]` | Where the Surehand skills are installed; write or remove them. |
+| `farm check <manifest.json> [--map <from>=<to>] [--ae <folder>] [--json]` | On a render node, without After Effects: does it have what the render needs? Exit code 0 ready, 1 missing or different, 3 not everything checked. |
+| `chat --agents --json`, `chat --agent <id>` | The panel's Chat in After Effects (see [docs/chat-in-ae.md](https://github.com/ConformLabs/surehand-mcp/blob/main/docs/chat-in-ae.md)). |
 | `checkpoints [--json] [--project <path>]` | A project's checkpoints (default: the open one). |
 | `checkpoint-diff <id> [--json] [--project <path>]` | What changed since a checkpoint (needs After Effects). |
 | `checkpoint-save [--label <text>] [--project <path>] [--json]` | Save the open project and checkpoint it. *1.4 beta.* |

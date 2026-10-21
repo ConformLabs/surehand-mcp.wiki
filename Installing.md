@@ -19,7 +19,8 @@ Use either the `.mcpb` or one of the installers for Claude Desktop, not both.
 
 ## Requirements
 
-- After Effects 2020 (17.0) or newer, on macOS or Windows, in any language. Tested on 2025 and 2026.
+- After Effects on macOS or Windows, in any language. 2025 and 2026 are tested release by release; the extension
+  loads in CC 2019 (16.0) and newer, and versions before 2025 are best effort.
 - Nothing else. The `.mcpb` uses Claude Desktop's built-in Node.js. The `.pkg` and the Setup `.exe` bring
   their own Node.js. The zip launchers use the Node.js on your computer, or download a private Node.js 22
   (checksum-verified) if there is none.
@@ -30,7 +31,9 @@ Use either the `.mcpb` or one of the installers for Claude Desktop, not both.
 ## Mac: the .pkg installer (new in 1.4)
 
 1. Double-click `Surehand-MCP-<version>.pkg`.
-2. Click through the installer. It installs for your user only.
+2. Click through the installer. It installs for your user only. To choose which AI apps to connect, click
+   **Customize** on the Installation Type step: apps found on this Mac are ticked, the others are greyed out.
+   **ChatGPT on the web (optional)** also downloads cloudflared.
 3. Restart After Effects if it is open.
 4. Restart your AI apps. If Claude Desktop was open, quit it fully (**Cmd+Q**) and open it again.
 
@@ -42,8 +45,10 @@ The package is signed and notarized by Apple. A log of the install is written to
 1. Double-click `Surehand-MCP-Setup-<version>.exe`.
 2. If Claude Desktop is open, Setup asks you to quit it first (tray icon › **Quit**), then click **OK**.
    An open Claude Desktop can overwrite its settings and drop the new connection.
-3. Click **Install**. **Show details** lists every step.
-4. Restart After Effects if it is open, and restart your AI apps.
+3. On **Choose AI apps**, tick the apps to connect (the ones found on this PC are listed). You can change this later
+   in the panel.
+4. Click **Install**. **Show details** lists every step.
+5. Restart After Effects if it is open, and restart your AI apps.
 
 Setup is signed. It adds **Surehand MCP** to **Settings › Apps** (Add/Remove Programs) for your account.
 
@@ -105,12 +110,13 @@ the AI to work.
 | Settings and access token | `~/.surehand/ae/config.json` (readable only by you) |
 | Private Node.js, if needed | `~/.surehand/node` (shared by future Surehand apps) |
 | After Effects extension (`com.aemcp`) | macOS: `~/Library/Application Support/Adobe/CEP/extensions/com.aemcp`<br>Windows: `%APPDATA%\Adobe\CEP\extensions\com.aemcp` |
-| A connection entry named `surehand-ae` | in each AI app found: Claude Desktop, Claude Code, ChatGPT desktop / Codex (`~/.codex/config.toml`, created if the ChatGPT or Codex app is installed), Cursor |
+| A connection entry named `surehand-ae` | in each AI app found (or chosen): Claude Desktop, Claude Code, ChatGPT desktop / Codex (`~/.codex/config.toml`, created if the ChatGPT or Codex app is installed), Cursor, VS Code, Windsurf / Devin Desktop, LM Studio. See [Connecting AI apps](Connecting-AI-apps). |
+| The Surehand skills | `~/.claude/skills/` and `~/.agents/skills/` for the apps that read them, and zips for Claude Desktop in `~/.surehand/ae/skills`. See [Skills](Connecting-AI-apps#skills). |
 | Windows Setup only: uninstaller and icon | `%LOCALAPPDATA%\Programs\Surehand MCP` |
 
 AI app settings files are changed only when they can be read. Before each change a backup is made: the very
 first original stays as `<file>.surehand.bak`, and every change also gets a timestamped
-`<file>.surehand-<time>.bak` (the newest five are kept). The rest of each file is left as it is.
+`<file>.surehand-<time>.bak` (the newest three are kept). The rest of each file is left as it is.
 
 The extension is signed, so it loads without enabling unsigned extensions (`PlayerDebugMode`).
 

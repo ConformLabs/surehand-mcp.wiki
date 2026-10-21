@@ -8,7 +8,7 @@ work: the bridge that connects After Effects to the AI starts by itself with Aft
 > **New in 1.4.** This page describes the 1.4 panel. In version 1.3 the panel is called **AE MCP**
 > (**Window › Extensions › AE MCP**). It has the same three permission choices (**Full access**, **Ask before
 > every change**, **Read-only**), shell commands **Allowed / Blocked**, **AI tools: Core / Full**, **Test**,
-> **Copy diagnostics**, **Open log** and an activity list, but no Pause AI, no approval pop-up, no ☰ screens and
+> **Copy diagnostics**, **Open log** and an activity list, but no Pause AI, no approval pop-up, no chat, no ☰ screens and
 > no Undo in the feed.
 
 ## What's in the panel
@@ -17,7 +17,9 @@ work: the bridge that connects After Effects to the AI starts by itself with Aft
 |---|---|
 | Status (top) | The connection, with a green, amber or grey tile. See [Status](#status). |
 | **Pause** (top right) | **Pause AI**. Turns into **Resume** while paused. See [Pause AI](#pause-ai). |
-| **☰** (top right) | The panel's menu: connect apps, checkpoints, history, settings and help. See [The ☰ menu](#the--menu). |
+| **Chat** (speech bubble, top right) | Chat with Codex, Claude Code or Antigravity inside After Effects. See [Chat in After Effects](Chat-in-After-Effects). |
+| **☰** (top right) | The panel's menu: chat, connect apps, checkpoints, history, settings and help. See [The ☰ menu](#the--menu). |
+| Restart notice | "Restart After Effects to finish the update." Shown after an update while After Effects still runs the previous panel. See [Updates](#updates). |
 | **What the AI may do** | The mode: **Full**, **Ask** or **Read-only**, with one line saying what it means. |
 | Approval card | Only in Ask mode, while a change waits for you. See [Approvals](Approvals). |
 | Feed | The latest things the AI did, newest first, and background renders in progress. **All activity ›** below it opens the full history. |
@@ -123,8 +125,13 @@ The minimum panel size is 240 × 200 px.
 Click **☰** in the panel's header. The same items are in After Effects' own panel menu (the ☰ next to the panel's
 tab). Screens opened from the panel's menu go **Back** to it.
 
+The menu has three groups: **Work**, **Settings** and **Help**.
+
 | Item | What it does |
 |---|---|
+| **Chat with your AI app** (Work) | The chat. See [Chat in After Effects](Chat-in-After-Effects). |
+| **Panel opens on: Activity / Chat** (Settings) | What you see first when After Effects starts. Stored as `panelOpensOn`. |
+| **Beta updates: On / Off** (Settings) | Also offer pre-releases. See [Updates](#updates). Stored as `updateChannel`. |
 | **Shell commands in scripts: Allowed / Off** | Whether scripts may call `system.callSystem`. **Off** refuses such scripts before they run. A safeguard, not a sandbox: scripts can still read and write files. Stored as `permissions.allowShell`. |
 | **Tools the AI sees: Core (faster) / All tools** | How many tools are sent to the AI app up front. Restart the AI app to apply. See [What the AI can do](What-the-AI-can-do#core-tools-and-all-tools). Stored as `toolProfile`. |
 | **Connect an AI app…** | Set up or remove AI apps, start ChatGPT on the web, copy the settings for other apps. See [Connecting AI apps](Connecting-AI-apps). |
@@ -132,7 +139,7 @@ tab). Screens opened from the panel's menu go **Back** to it.
 | **Activity history…** | Every call, grouped by day. Search layers, comps and tools; filter **All / Changes / Problems**; click an entry for what changed. **Open log file** shows `activity.jsonl`. Shows up to 300 entries at a time. |
 | **Test the connection** | Runs the same checks as **2. Test Installation** and shows "n of n checks passed". A failed connection to an AI app has a **Fix** button. **Run again** repeats it. |
 | **Copy diagnostics** | Copies a report for a bug report: versions, paths, settings (the token is replaced by its length), bridge status and the last 15 calls. |
-| **Updates** | The **Updates** screen. Click **once a day** next to "Check automatically" to turn the daily check off (or on). See [Upgrading](Upgrading#updating-within-14). |
+| **Updates** | The **Updates** screen: the new version's release notes, **What's new** and **Update now**. Click **once a day** next to "Check automatically" to turn the daily check off (or on). See [Updates](#updates). |
 | **About & help** | Version, links to this wiki and to report a problem. |
 
 The ☰ screens slide over the feed. **Back** (or **Esc**) returns.
@@ -141,6 +148,19 @@ The screens that run the server (Connect an AI app, Connection test, Updates, Sa
 need the server installed with an installer (`.pkg`, Setup `.exe` or the zip). With only the Claude Desktop
 extension (`.mcpb`) they say so. **Copy diagnostics**, **Activity history** and opening a checkpoint work
 either way.
+
+## Updates
+
+- The footer reads **· update ready** when a newer release is out (checked against GitHub at most once a day). Click
+  the version, or **☰ › Check for updates…**, then **Update now**.
+- **☰ › Settings › Beta updates › On** also offers pre-releases: the newest of the betas and the stable releases.
+  Turning it off never goes back to an older version: a newer beta stays until a newer stable release is out.
+- After an update, After Effects keeps running the previous panel until it restarts. The panel then shows
+  **Restart After Effects to finish the update.** Until you do, an AI call that reaches the previous panel says
+  "After Effects is still running the previous Surehand panel (v…). Restart After Effects to finish the update."
+  Nothing else needs doing: no installer, no new token.
+
+See [Upgrading](Upgrading#updating-within-14).
 
 ## Several After Effects at once
 

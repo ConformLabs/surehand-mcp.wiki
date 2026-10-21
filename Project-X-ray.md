@@ -38,3 +38,8 @@ Big projects are read within the time budget. When the answer is partial, it say
 - [Preflight](Preflight) uses the same collector for its project checks, limited to the delivered comp and its
   precomps.
 - X-ray works in Read-only mode and doesn't wait for approval in Ask mode.
+
+## In the chat
+
+In AI apps that show views (for example Claude Desktop, ChatGPT, VS Code and Cursor), the result also comes as a
+view in the chat. See [In-chat views](In-chat-views).

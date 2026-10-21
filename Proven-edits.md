@@ -20,6 +20,9 @@ compare. With `checkpoint: true` it also saves a [checkpoint](Checkpoints) first
 
 For an un-precompose, prove the *parent* comp: that's where the picture must stay the same.
 
+For un-precomposing and deep duplicates, [Precomp surgery](Precomp-surgery) (`ae_precomp_surgery`) makes the edit
+itself, with every expression reference rewritten, and proves it the same way before applying it.
+
 ## The verdict
 
 | Verdict | Meaning |
@@ -72,3 +75,8 @@ Reference frames are stored in `~/.surehand/ae/proofs/` for 7 days, 30 proofs at
 - Capture and compare are allowed in Read-only mode and don't wait for approval.
 - `run` makes edits, so it follows the same rules as `ae_batch`: refused in Read-only mode, waits for approval in
   Ask mode, refuses shell commands when they are blocked.
+
+## In the chat
+
+In AI apps that show views, a proof comes with its verdict and before, after and difference frames in the chat. See
+[In-chat views](In-chat-views).

@@ -9,9 +9,16 @@ That is governed by your AI app and provider. See [Security](Security#what-is-ou
 
 ### Which AI app should I use?
 
-Any of them works. Claude Desktop, Claude Code, the ChatGPT desktop app, Codex and Cursor start Surehand directly on
-your computer. ChatGPT in a browser needs a secure link; see [ChatGPT on the web](ChatGPT-on-the-web). Results
+Any of them works. Claude Desktop, Claude Code, the ChatGPT desktop app, Codex, Cursor, VS Code (GitHub Copilot),
+Windsurf / Devin Desktop and LM Studio start Surehand directly on your computer. ChatGPT in a browser needs a secure
+link; see [ChatGPT on the web](ChatGPT-on-the-web). Apps that show [in-chat views](In-chat-views) (for example Claude
+Desktop, ChatGPT, VS Code and Cursor) also show Preflight, X-ray, stress-test and proof results as views. Results
 depend more on the model than on the app.
+
+### Can I chat with the AI inside After Effects?
+
+Yes, in 1.4: the panel's chat runs Codex, Claude Code or Antigravity on your own sign-in, under the same Full / Ask /
+Read-only setting. See [Chat in After Effects](Chat-in-After-Effects).
 
 ### Do I need to keep the panel open?
 
@@ -38,8 +45,8 @@ can use either, both, or neither. See [Approvals](Approvals).
 ### Does it work in After Effects in another language?
 
 Yes. English property, effect and menu names work in any language: Surehand maps them to After Effects' internal
-names. [Project X-ray](Project-X-ray) also flags expressions that will break when the project is opened in another
-language.
+names. [Project X-ray](Project-X-ray) and the [stress test](Stress-test) also flag expressions that will break when
+the project is opened in another language.
 
 ### I have After Effects 2025 and 2026 open. Which one does the AI use?
 
@@ -48,8 +55,12 @@ The one you used most recently. Each has its own bridge and its own panel. Ask t
 
 ### Why are only some tools loaded?
 
-Every tool's description goes into every chat. Loading the 29 core tools instead of all 98 saves about 18k tokens per
-chat. The others are still available on demand. See [What the AI can do](What-the-AI-can-do#core-tools-and-all-tools).
+Every tool's description goes into every chat. Loading the 29 core tools instead of all 114 saves about 38k tokens
+per chat. The others are still available on demand. See [What the AI can do](What-the-AI-can-do#core-tools-and-all-tools).
+
+### Can I try betas?
+
+Yes: **☰ › Settings › Beta updates › On** in the panel. See [Upgrading](Upgrading#beta-updates).
 
 ### Does Surehand include ready-made looks or templates?
 
@@ -61,6 +72,11 @@ reports. Preflight checks against *your* delivery spec, with no built-in specs.
 It is evidence for the frames that were compared: pixel by pixel, at the sampled times, within the tolerance. Frames
 between the samples, audio and the comp's background color are not compared. See [Proven edits](Proven-edits).
 
+### Does the stress test change my template?
+
+No. Every variant is set on a scratch copy that is removed again, and your comp is read back afterwards and must be
+identical. See [Stress test](Stress-test).
+
 ### Is Preflight's flash check enough for broadcast?
 
 No. It is a pre-check to catch obvious problems early, not a certified PSE / Harding test. If your broadcaster
@@ -69,7 +85,9 @@ requires one, run the certified test.
 ### Can the AI render?
 
 Yes: through the render queue (which blocks After Effects while it renders), through Adobe Media Encoder, or in the
-background with aerender so After Effects stays usable. See [Rendering](Rendering).
+background with aerender so After Effects stays usable. See [Rendering](Rendering). It can also profile a render,
+package a project for someone else, and split a render into chunks for several processes or machines; see
+[Render speed, handoff and farms](Render-speed-handoff-and-farms).
 
 ### Can it run my own scripts?
 

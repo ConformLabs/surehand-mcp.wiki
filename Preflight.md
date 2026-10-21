@@ -118,3 +118,8 @@ and deleted right after.
 
 A one-minute 1080p ProRes 422 HQ file with every file check takes about 4 seconds on an Apple silicon Mac. Project
 checks depend on the comp's length and layer count.
+
+## In the chat
+
+In AI apps that show views (for example Claude Desktop, ChatGPT, VS Code and Cursor), the result also comes as a
+view in the chat. See [In-chat views](In-chat-views).

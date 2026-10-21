@@ -67,3 +67,8 @@ Reading a big project takes a while (seconds for thousands of layers).
   project, so it isn't done automatically.
 - A diff describes the project's structure and values. It does not compare rendered pixels; for that, see
   [Proven edits](Proven-edits).
+
+## In the chat
+
+In AI apps that show views (for example Claude Desktop, ChatGPT, VS Code and Cursor), the result also comes as a
+view in the chat. See [In-chat views](In-chat-views).

@@ -50,6 +50,17 @@ Notes:
 Settings and Output Module dialogs, so the AI can match a delivery spec setting by setting, then confirm by reading
 them back.
 
+## Speed, handoff and farms (new in 1.4)
+
+- `ae_render_profile` shows where render time goes over the whole timeline and keeps a speed-up only when the picture
+  is proven unchanged.
+- `ae_handoff_package` collects the project for someone else with a manifest of what they need, and can prove the
+  package renders the same.
+- `ae_farm` lists what a render needs, checks a node against it, splits a render into chunks for local processes or
+  other machines, and proves the chunks add up.
+
+See [Render speed, handoff and farms](Render-speed-handoff-and-farms).
+
 ## Checking the result
 
 After a render, [Preflight](Preflight) can check the rendered file against your delivery spec: codec, container,

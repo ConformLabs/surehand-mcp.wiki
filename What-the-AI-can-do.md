@@ -1,28 +1,29 @@
 # What the AI can do
 
-The AI works in After Effects through **tools**: named actions with checked parameters. There are 98 tools in
-1.4. The [README's tool list](https://github.com/ConformLabs/surehand-mcp#what-the-ai-can-do) names every one;
+The AI works in After Effects through **tools**: named actions with checked parameters. There are up to 114
+tools in 1.4. The [README's tool list](https://github.com/ConformLabs/surehand-mcp#what-the-ai-can-do) names every one;
 this page explains how they behave.
 
 ## Tool categories
 
 | Category | Examples of what the AI can do |
 |---|---|
-| Scripts and workflow | Run any script; run your own `.jsx` / `.jsxbin` files; many steps as one undo step (`ae_batch`); checkpoints; proofs |
+| Scripts and workflow | Run any script; run your own `.jsx` / `.jsxbin` files; many steps as one undo step (`ae_batch`); checkpoints; [proofs](Proven-edits); [precomp surgery](Precomp-surgery) |
 | Status and app | Check the connection; switch between running After Effects versions; menu commands; undo / redo; purge; list fonts |
 | Project | Read the project; import, organise, rename, remove items; replace footage; save, open, new project; project health; [X-ray](Project-X-ray); [history](Project-history); color settings |
 | Comps | List, read, create, change settings, duplicate, open, precompose, comp markers, comp map (nesting, parenting, mattes, expression links) |
 | Layers | Read, add (solid, text, shape, null, adjustment, camera, light, footage / comp), switches, timing, parent, blend mode, track matte, order, duplicate, split, select, time remap |
 | Properties and keyframes | Read and find properties; set values; keyframes with interpolation and easing; Graph Editor level edits (speed and influence per dimension, roving, spatial tangents, labels); copy keyframes; expressions: set, read, test, project-wide find and replace |
 | Effects, shapes and masks | List installed effects; read an effect's exact parameters; apply, set, remove; apply a `.ffx` file; shapes; masks |
-| Text | Set text; style character ranges; paragraph settings; text animators with selectors |
+| Text | Set text; style character ranges; paragraph settings (including direction); text animators with selectors |
 | 3D | Cameras (one / two-node, focal length, depth of field), lights, material options |
 | Audio | Convert Audio to Keyframes; markers at beats or peaks |
 | Footage | Interpretation (conform frame rate, alpha, fields, pulldown, loop, pixel aspect), proxies, relink missing files |
 | See and measure | Render a frame (zoom a region, solo layers, show alpha, difference image), contact sheets over time, exact layer bounds with safe-area checks, sample rendered pixel values |
 | Essential Graphics | Add properties as controllers; export a `.mogrt` |
-| Checks | [Preflight](Preflight) against your delivery spec |
-| Render | Render queue (list, add, settings, start, clear), Adobe Media Encoder queue, [background renders](Rendering) |
+| Checks | [Preflight](Preflight) against your delivery spec; [stress test](Stress-test) with worst-case inputs |
+| Versions | [Versions from data, localization, reformat](Versions-localization-and-reformat), each version checked |
+| Render | Render queue (list, add, settings, start, clear), Adobe Media Encoder queue, [background renders](Rendering), [render profile, handoff package, farm](Render-speed-handoff-and-farms) |
 
 Comps can be named by id or name, or left out for the active comp. Layers by index (1-based) or name. Properties
 by paths like `Transform/Position` or `Effects/Gaussian Blur/Blurriness`.
@@ -34,7 +35,7 @@ names (`ADBE …`) always work.
 ## Core tools and all tools
 
 Every tool description is sent to the AI app in every chat, which costs tokens and attention. So by default only
-a **core set of 29 tools** is loaded up front (about 9k tokens instead of about 27k for all 98). **Every other
+a **core set of 29 tools** is loaded up front (about 9k tokens instead of about 47k for all 114). **Every other
 tool stays available**: `ae_tools` lists all tools by category and describes any of them, and `ae_call` runs any
 tool by name, with the same checks, permissions, change report and activity log as a direct call.
 
@@ -44,6 +45,10 @@ The core set: `ae_status`, `ae_run_script`, `ae_get_scripting_guide`, `ae_render
 `ae_add_layer`, `ae_add_shape`, `ae_set_property`, `ae_set_keyframes`, `ae_set_expression`, `ae_apply_effect`,
 `ae_get_effect_params`, `ae_undo`, `ae_batch`, `ae_checkpoint`, `ae_prove_identical`, `ae_list_scripts`,
 `ae_run_script_file`, `ae_tools`, `ae_call`.
+
+In AI apps that show [in-chat views](In-chat-views), the four tools with a view (`ae_preflight`,
+`ae_project_xray`, `ae_project_history`, `ae_stress_test`) join the core set, because a view only shows when the AI
+app calls the tool directly.
 
 To load every tool up front, use one of these, then restart the AI app:
 
@@ -84,10 +89,14 @@ Effects (**Settings › Scripting & Expressions**). Surehand's own tools and fra
 
 Each tool call is one step in After Effects' undo history, named after the tool (for example "Surehand MCP
 Script"). `ae_batch` runs many steps (tools or scripts) as **one** undo step and, by default, all or nothing: if
-a step fails, everything is undone. `ae_undo` undoes the last step and reports what it reverted. You can also use
+a step fails, everything is undone. `ae_undo` undoes the last step and reports what it reverted. It checks that
+After Effects really undid each step: if a dialog open in After Effects blocks **Edit › Undo**, it says so instead
+of reporting success (see [Troubleshooting](Troubleshooting#a-dialog-is-open-in-after-effects)). You can also use
 **Edit › Undo** yourself, or **Undo** in the panel's feed (see [The Surehand panel](The-Surehand-panel#undo-in-the-feed)).
 
-Exceptions: tools that only read add no undo step. Previews (frames, contact sheets) and proofs render through a
+Exceptions: tools that only read add no undo step. After Effects itself can split a few operations into several
+undo steps (seen with comp duplicates, layer copies and source replacements); where that can happen, the result
+names the exact way back instead, such as a checkpoint (see [Precomp surgery](Precomp-surgery#the-way-back)). Previews (frames, contact sheets) and proofs render through a
 temporary comp that is removed again and leave no undo step (After Effects still marks the project as changed).
 A script run with `undoGroup: ""` deliberately skips the undo group.
 
@@ -145,6 +154,13 @@ comment. `ae_run_script_file` runs one, with arguments.
 Keyframe tables in frames, exact ease copying and audits, retiming on whole frames, layout from measured bounds,
 finding files and exporting stills: see [Precision tools](Precision-tools).
 
+## Text direction
+
+Text the AI adds or sets with Surehand's text tools is set left to right, whatever your After Effects type
+preference says, unless the text contains Hebrew or Arabic characters. The AI can set the direction explicitly (`direction: "LEFT_TO_RIGHT"` or `"RIGHT_TO_LEFT"`,
+After Effects 24 or later). For translated versions, see
+[Localization](Versions-localization-and-reformat#localization).
+
 ## Seeing and measuring
 
 - `ae_render_frame`: one frame as an image. It can zoom into a region, render only some layers, show transparency
@@ -162,4 +178,6 @@ finding files and exporting stills: see [Precision tools](Precision-tools).
 - "List every expression in the active comp that has an error and fix them."
 - "Rename all layers in the selected comp to Title Case and color-label text layers yellow."
 - "Un-precompose 'Logo Precomp' into the main comp and prove the render didn't change."
+- "Stress-test the lower third with long German names and Arabic."
+- "Make a 9:16 of Promo. Logo pinned 80 px from the top, titles inside title-safe."
 - "Import /Users/me/footage/*.mov, make a comp for each clip and add them all to the render queue."

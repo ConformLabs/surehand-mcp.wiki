@@ -12,6 +12,9 @@ or `node ~/.surehand/ae/server/surehand-ae.mjs selftest`). Every failed line say
 | "After Effects is busy or showing a dialog" | See [After Effects is busy](#after-effects-is-busy-or-showing-a-dialog). |
 | A call times out | After Effects can't interrupt a running script: a long script, a render or a dialog keeps it busy. Check After Effects, then retry. For long jobs the AI can pass `timeoutSeconds`. |
 | The panel says **Bridge not running** or **Bridge problem: …** | Restart After Effects. If it says "Ports 8765-8774 are all in use", other programs hold those ports: close them, or set `bridgePort` in `config.json` and restart After Effects and your AI app. |
+| "After Effects is still running the previous Surehand panel (v…). Restart After Effects to finish the update." | You updated while After Effects was open. Restart After Effects; nothing else is needed. The panel shows **Restart After Effects to finish the update** until then. |
+| "After Effects didn't undo anything: a dialog may be open in After Effects" | A dialog or warning is open in After Effects (some start-up warnings appear at every launch), and **Edit › Undo** does nothing while it is. Close it, then ask again. See [A dialog is open in After Effects](#a-dialog-is-open-in-after-effects). |
+| The self-test fails "Edit > Undo" and skips the undo checks | The same: close the dialog in After Effects and run the self-test again. |
 | The panel says **Token mismatch: re-run the installer** | Re-run the installer (it keeps the existing token), then restart After Effects. |
 | The panel says **Settings file can't be read: …** | `~/.surehand/ae/config.json` has a mistake in it. Fix it (it's JSON), or re-run the installer. Until then, changes to the project are refused. |
 | The AI app doesn't see the tools | See [The AI app doesn't see Surehand](#the-ai-app-doesnt-see-surehand). |
@@ -27,6 +30,7 @@ or `node ~/.surehand/ae/server/surehand-ae.mjs selftest`). Every failed line say
 | ChatGPT (web): "ChatGPT needs a free tunnel tool, cloudflared" | Install cloudflared. See [ChatGPT on the web](ChatGPT-on-the-web#1-install-cloudflared). |
 | A ☰ screen says "This needs the Surehand MCP app installed with its installer" | You installed only the Claude Desktop extension (`.mcpb`). Install with the `.pkg`, Setup `.exe` or zip to use these screens. |
 | A ☰ screen says "This needs a newer Surehand MCP server" | Update: **☰ › Check for updates…**, or re-run the newer installer. |
+| Chat: **No AI app ready** or **Not signed in** | See [Chat in After Effects](Chat-in-After-Effects#setting-up-an-agent). |
 | Windows: "Windows protected your PC" | See [Windows SmartScreen](#windows-smartscreen). |
 | Mac: "cannot be opened because it is from an unidentified developer" | See [macOS blocks the files](#macos-blocks-the-files). |
 | Undo in the panel says "The project changed since then" | Something changed the project after the AI's step. Use **Edit › Undo** in After Effects, step by step. |
@@ -62,6 +66,20 @@ progress), or After Effects is still starting.
   timeout).
 
 `ae_status` shows what After Effects is busy with and for how long.
+
+## A dialog is open in After Effects
+
+Some dialogs don't stop scripts from running but stop **Edit › Undo**: for example a warning After Effects shows at
+every launch (such as one about the disk cache folder). While one is open, undo does nothing. Surehand checks this
+instead of assuming it worked:
+
+- `ae_undo` and `ae_redo` check that After Effects really undid each step. If nothing was undone, they say "After
+  Effects didn't undo anything: a dialog may be open in After Effects (close it and try again), or there is nothing
+  left to undo." If only some steps were undone, the result says how many.
+- The full self-test probes undo first. If it doesn't work, it reports one clear failure ("Edit > Undo: … close the
+  dialog and run the self-test again") and skips the checks that need undo.
+
+Bring After Effects to the front, close the dialog, and retry.
 
 ## The AI app doesn't see Surehand
 

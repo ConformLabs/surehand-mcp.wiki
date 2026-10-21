@@ -20,6 +20,11 @@ the folder layout, `config.json`, environment variables and logs.
     checkpoints/             safety copies of your projects, one folder per project
     history/                 project history snapshots
     proofs/                  reference frames for proven edits (7 days, 30 at most)
+    profiles/                render profiles (7 days, 30 at most)
+    stress/                  stress test runs: failing frames and contact sheets (the newest 20 runs)
+    copies/                  what each deep duplicate made, for remove_copies
+    chat/                    Chat in After Effects: working folder and the last turn's log per agent
+    skills/                  the Surehand skills as zips, to upload in Claude Desktop chat
     renders/                 background render logs and status (<id>.log, <id>.json; newest 50)
     instances/               one file per running After Effects bridge
     bridge-status.json       the last bridge status (for diagnostics)
@@ -57,6 +62,8 @@ why. Fix the file, or re-run the installer, which keeps a good file as it is.
 | `toolProfile` | `"core"`, `"full"`, or `"core,<tool>,<tool>"` | `"core"` | Which tools are sent to the AI app up front. Restart the AI app. | Panel: **☰ › Tools the AI sees** |
 | `changeReport` | true / false | true | The change list after each edit. | — |
 | `updateCheck` | true / false | true | Check GitHub for a new version, at most once a day. | — |
+| `updateChannel` | `"beta"` | — (stable) | Also offer pre-releases. | Panel: **☰ › Settings › Beta updates**; `surehand-ae update --channel beta` |
+| `panelOpensOn` | `"chat"` | — (activity) | What the panel shows first when After Effects starts. | Panel: **☰ › Settings › Panel opens on** |
 | `instance` | text | — | Preferred After Effects when several run: `"2026"`, `"26.5"`, or a bridge port. | — |
 | `scriptFolders` | list of paths | — | Your own script folders, listed by `ae_list_scripts`. `~` is allowed. | — |
 | `blockedAfterSeconds` | number | 3 | Report "After Effects is busy or showing a dialog" when it hasn't accepted a script for this long. `0` waits for the full timeout. | — |
@@ -134,4 +141,7 @@ The log stays on your computer. Turn it off with `SUREHAND_AE_NO_ACTIVITY_LOG=1`
 | Checkpoints | `~/.surehand/ae/checkpoints/<project>-<id>/` | 50 per project; kept when you uninstall |
 | Project history | `~/.surehand/ae/history/` | 100 snapshots per project; kept when you uninstall |
 | Proofs | `~/.surehand/ae/proofs/` | 7 days, 30 at most; kept when you uninstall |
+| Render profiles | `~/.surehand/ae/profiles/` | 7 days, 30 at most |
+| Farm manifests and plans | next to your project (`<project>.farm-manifest.json` / `.txt`, `farm-plan.json`, one script per machine) | yours |
+| Handoff packages | the folder you chose (`handoff.json`, `HANDOFF.txt`) | yours |
 | Restored checkpoints | next to your project, `<project> (restored <id>).aep` | yours |
