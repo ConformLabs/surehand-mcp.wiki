@@ -5,11 +5,7 @@ Open it with **Window › Extensions › Surehand MCP**. Dock it anywhere, like 
 The panel is where you see what the AI does and decide what it may do. You don't need it open for the AI to
 work: the bridge that connects After Effects to the AI starts by itself with After Effects.
 
-> **New in 1.4.** This page describes the 1.4 panel. In version 1.3 the panel is called **AE MCP**
-> (**Window › Extensions › AE MCP**). It has the same three permission choices (**Full access**, **Ask before
-> every change**, **Read-only**), shell commands **Allowed / Blocked**, **AI tools: Core / Full**, **Test**,
-> **Copy diagnostics**, **Open log** and an activity list, but no Pause AI, no approval pop-up, no chat, no ☰ screens and
-> no Undo in the feed.
+> **New in 1.4.** This page describes the 1.4 panel.
 
 ## What's in the panel
 

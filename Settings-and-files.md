@@ -36,8 +36,6 @@ the folder layout, `config.json`, environment variables and logs.
     install.log              Mac .pkg install log
 ```
 
-Version 1.3 kept all of this in `~/.aemcp`. See [Upgrading](Upgrading).
-
 The After Effects extension itself is in the CEP extensions folder:
 `~/Library/Application Support/Adobe/CEP/extensions/com.aemcp` (Mac) or
 `%APPDATA%\Adobe\CEP\extensions\com.aemcp` (Windows). Don't edit files there: After Effects skips a signed
@@ -87,8 +85,7 @@ Example (placeholders):
 
 ## Environment variables
 
-For the server (what your AI app starts). Each also works with the older `AEMCP_` prefix (for example
-`AEMCP_TOOLS`). An empty value counts as unset.
+For the server (what your AI app starts). An empty value counts as unset.
 
 | Variable | Overrides | Meaning |
 |---|---|---|

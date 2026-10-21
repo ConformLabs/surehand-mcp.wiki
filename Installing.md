@@ -12,7 +12,7 @@ restart your AI app.
 
 Download from [the latest release](https://github.com/ConformLabs/surehand-mcp/releases/latest).
 
-> **Version 1.3.4** (the current release, still called AE MCP) ships only the zip and the `.mcpb`. The `.pkg`
+> **Version 1.3.4** (the current release) ships only the zip and the `.mcpb`. The `.pkg`
 > and the Setup `.exe` are new in 1.4.
 
 Use either the `.mcpb` or one of the installers for Claude Desktop, not both.
@@ -109,7 +109,7 @@ the AI to work.
 | The server (one file) | `~/.surehand/ae/server/surehand-ae.mjs` |
 | Settings and access token | `~/.surehand/ae/config.json` (readable only by you) |
 | Private Node.js, if needed | `~/.surehand/node` (shared by future Surehand apps) |
-| After Effects extension (`com.aemcp`) | macOS: `~/Library/Application Support/Adobe/CEP/extensions/com.aemcp`<br>Windows: `%APPDATA%\Adobe\CEP\extensions\com.aemcp` |
+| After Effects extension | macOS: `~/Library/Application Support/Adobe/CEP/extensions/com.aemcp`<br>Windows: `%APPDATA%\Adobe\CEP\extensions\com.aemcp` |
 | A connection entry named `surehand-ae` | in each AI app found (or chosen): Claude Desktop, Claude Code, ChatGPT desktop / Codex (`~/.codex/config.toml`, created if the ChatGPT or Codex app is installed), Cursor, VS Code, Windsurf / Devin Desktop, LM Studio. See [Connecting AI apps](Connecting-AI-apps). |
 | The Surehand skills | `~/.claude/skills/` and `~/.agents/skills/` for the apps that read them, and zips for Claude Desktop in `~/.surehand/ae/skills`. See [Skills](Connecting-AI-apps#skills). |
 | Windows Setup only: uninstaller and icon | `%LOCALAPPDATA%\Programs\Surehand MCP` |
@@ -120,8 +120,7 @@ first original stays as `<file>.surehand.bak`, and every change also gets a time
 
 The extension is signed, so it loads without enabling unsigned extensions (`PlayerDebugMode`).
 
-For the full folder layout see [Settings and files](Settings-and-files). Version 1.3 used `~/.aemcp` instead;
-see [Upgrading](Upgrading).
+For the full folder layout see [Settings and files](Settings-and-files).
 
 ## Uninstalling
 
@@ -134,8 +133,8 @@ see [Upgrading](Upgrading).
 
 Then restart After Effects and your AI apps.
 
-**Removed:** the server, the After Effects extension, the `surehand-ae` entries in your AI apps (and a 1.3
-`after-effects` entry that ran this server), the files Surehand itself writes (runtime and status files, the
+**Removed:** the server, the After Effects extension, the `surehand-ae` entries in your AI apps (and the entry an earlier
+version wrote for this server), the files Surehand itself writes (runtime and status files, the
 activity log, temporary files, background render logs, compatibility reports, the install log), and the
 private Node.js unless another Surehand app still uses it.
 

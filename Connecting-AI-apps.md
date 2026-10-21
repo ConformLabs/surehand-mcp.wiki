@@ -8,7 +8,7 @@ Supported: Claude Desktop, Claude Code, ChatGPT desktop / Codex, Cursor, VS Code
 Desktop, LM Studio, ChatGPT on the web, and any other MCP app. To chat with Codex, Claude Code or Antigravity from
 inside After Effects, see [Chat in After Effects](Chat-in-After-Effects).
 
-In every app the server is called **`surehand-ae`**. (Version 1.3 used `after-effects`; see [Upgrading](Upgrading).)
+In every app the server is called **`surehand-ae`**.
 
 ## The quick way: the panel (new in 1.4)
 

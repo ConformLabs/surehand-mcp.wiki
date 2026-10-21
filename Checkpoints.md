@@ -58,8 +58,7 @@ node ~/.surehand/ae/server/surehand-ae.mjs checkpoint-diff <id> [--project /path
 Without `--project`, the project open in After Effects. `checkpoint-diff` needs After Effects running: it compares
 with the open project.
 
-## Version 1.3
+## Checkpoints from 1.3
 
-Version 1.3 has `ae_checkpoint` (save, list, restore) with the same 50-per-project limit, in `~/.aemcp/checkpoints`,
-but no history snapshots and no Checkpoints screen. After upgrading, those checkpoints move to
-`~/.surehand/ae/checkpoints` and can still be restored, but not compared.
+Checkpoints saved with 1.3 carry over when you update and can still be restored, but not compared (1.3 kept no
+history snapshots).

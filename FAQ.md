@@ -94,13 +94,6 @@ package a project for someone else, and split a render into chunks for several p
 Yes. `ae_list_scripts` finds the scripts in After Effects' Scripts folder and in folders you list as `scriptFolders`
 in `config.json`; `ae_run_script_file` runs one. See [What the AI can do](What-the-AI-can-do#your-own-scripts).
 
-### What happened to AE MCP?
-
-It is the same project under a new name: Surehand MCP, from version 1.4. The name no longer leans on Adobe's
-trademark, and Surehand is meant as a family (Photoshop and Premiere Pro may follow). Your settings move over
-automatically.
-See [Upgrading](Upgrading).
-
 ### Is it affiliated with Adobe?
 
 No. Surehand MCP is an independent open-source project (MIT licence). Adobe and After Effects are trademarks of Adobe.

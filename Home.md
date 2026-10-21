@@ -10,8 +10,7 @@ and that server talks to an extension inside After Effects.
 AI app ──MCP──> surehand-ae server (Node.js) ──localhost──> Surehand extension in After Effects ──> ExtendScript
 ```
 
-*Formerly AE MCP. Version 1.3.4 is the current release and still uses the old name. Version 1.4, which brings
-the Surehand name and most of what this wiki describes as "new in 1.4", is in beta.*
+*Version 1.4 is in beta; 1.3.4 is the current release. What this wiki marks "new in 1.4" comes with the beta.*
 
 ## What it can do
 
@@ -54,7 +53,7 @@ the Surehand name and most of what this wiki describes as "new in 1.4", is in be
 | Approve each change before it runs | [Approvals](Approvals) |
 | Chat with the AI inside After Effects | [Chat in After Effects](Chat-in-After-Effects) |
 | Check a delivery, or test a template with worst-case inputs | [Preflight](Preflight), [Stress test](Stress-test) |
-| Move from 1.3 / AE MCP | [Upgrading](Upgrading) |
+| Update from 1.3 | [Upgrading](Upgrading) |
 | Fix a problem | [Troubleshooting](Troubleshooting) |
 
 First time? Read [Installing](Installing), then [Connecting AI apps](Connecting-AI-apps), then ask your AI app:

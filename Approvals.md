@@ -95,8 +95,3 @@ Only the Surehand panel and the pop-up, inside After Effects. Answers need a sec
 memory and hands only to them through After Effects' extension events. The AI app has the access token, but not
 this secret, so it can't approve its own requests. See [Security](Security#pause-ai-and-approvals).
 
-## Version 1.3
-
-Version 1.3 has **Ask before every change** in the AE MCP panel. Requests wait in that panel with **Allow** and
-**Deny**, and the panel opens by itself. There is no pop-up, no arming delay, no risk chips and no
-"withdrawn" notice.

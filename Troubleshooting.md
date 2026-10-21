@@ -42,8 +42,7 @@ or `node ~/.surehand/ae/server/surehand-ae.mjs selftest`). Every failed line say
    signature. After Effects silently skips a signed extension whose files changed (for example after an antivirus
    or sync tool touched them).
 3. **Re-run the installer.** It rewrites the extension files.
-4. In version 1.3 the panel is called **AE MCP**, not Surehand MCP.
-5. Last resort: allow unsigned extensions. This makes After Effects load the extension even if its signature doesn't
+4. Last resort: allow unsigned extensions. This makes After Effects load the extension even if its signature doesn't
    match. It affects all CEP extensions, so use it only if the steps above didn't help.
    - macOS: `defaults write com.adobe.CSXS.12 PlayerDebugMode 1` (and the same for the CSXS version your After
      Effects uses), then restart After Effects.

@@ -211,7 +211,38 @@ The family is Surehand, so this app's names are `surehand-ae`: the command, the 
 the key in AI app settings, and the folders `~/.surehand/ae` (this app) and `~/.surehand` (shared). All are in
 `server/src/paths.ts`. Unchanged so that scripts and the extension keep working: the tool names (`ae_*`), the
 extension id `com.aemcp` (and its bundle ids), the `aemcp` helper object and the `aemcp://` resource addresses. The
-npm package name is `surehand-mcp`.
+npm package name is `surehand-mcp`. Environment variables are `SUREHAND_AE_*`; the older `AEMCP_*` names
+still work (for example `AEMCP_TOOLS`), and the command `ae-mcp` stays as an alias.
+
+## Moving from 1.3
+
+1.3 kept everything in `~/.aemcp`, ran as `after-effects` in AI app settings, and its panel was named differently.
+The first time 1.4 runs (installer, update, or simply starting the server), `server/src/migrate.ts` moves it:
+
+| | 1.3 | 1.4 |
+|---|---|---|
+| Folder | `~/.aemcp` | `~/.surehand/ae` (this app), `~/.surehand` (shared) |
+| Server file | `~/.aemcp/server/ae-mcp.mjs` | `~/.surehand/ae/server/surehand-ae.mjs` |
+| Private Node.js / ffmpeg | `~/.aemcp/node`, `~/.aemcp/ffmpeg` | `~/.surehand/node`, `~/.surehand/ffmpeg` |
+| Name in AI app settings | `after-effects` | `surehand-ae` |
+| Command | `ae-mcp` | `surehand-ae` (`ae-mcp` still works) |
+| Environment variables | `AEMCP_*` | `SUREHAND_AE_*` (`AEMCP_*` still work) |
+| Claude Desktop extension | `after-effects` | `surehand-ae` |
+
+- Settings, checkpoints, project history and other files go to `~/.surehand/ae`; Node.js and ffmpeg to `~/.surehand`.
+  Files are renamed, not copied. Where a file of the same name already exists, the old one arrives as
+  `<name>.from-aemcp`.
+- AI apps that ran the old server are pointed at the new one: `after-effects` becomes `surehand-ae`. An
+  `after-effects` entry that runs some other server is left alone. A 1.3 backup `<file>.aemcp.bak` counts as the
+  first original.
+- If anything can't be moved, the move is undone and retried later (`~/.surehand/migration.log`); **Copy
+  diagnostics** shows "(1.3 location, not migrated yet)" meanwhile.
+- Until After Effects restarts, the 1.3 extension still reads `~/.aemcp`, which keeps a copy of `config.json`, an
+  empty `instances` folder, a small `server/ae-mcp.mjs` that starts the new server, a `node` link to the moved
+  Node.js and `MOVED.txt`. The 1.4 server accepts the old extension's token meanwhile, and settings the 1.3 panel
+  saves there are picked up later. Uninstalling 1.4 removes these compatibility files; files of yours that stayed in
+  `~/.aemcp` are kept.
+- The 1.4 release also carries the server as `ae-mcp.mjs`, the file 1.3's updater downloads.
 
 ## Contributing
 
