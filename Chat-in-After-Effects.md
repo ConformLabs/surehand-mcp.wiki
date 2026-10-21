@@ -1,7 +1,5 @@
 # Chat in After Effects
 
-*New in 1.4.*
-
 You can talk to the AI from inside After Effects. The Surehand panel's chat runs an AI agent you already have
 installed and signed in to: **Codex**, **Claude Code** or **Antigravity**. Your own subscription runs the model.
 Surehand never stores or handles a key or a sign-in: each agent keeps its own.

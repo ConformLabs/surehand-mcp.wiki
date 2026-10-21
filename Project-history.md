@@ -1,7 +1,5 @@
 # Project history
 
-*New in 1.4.*
-
 "What changed between v11 and v12?" `ae_project_history` answers that question for After Effects projects.
 
 ## Snapshots

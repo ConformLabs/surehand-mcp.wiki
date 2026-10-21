@@ -186,7 +186,7 @@ node ~/.surehand/ae/server/surehand-ae.mjs <command>
 | `diagnostics` | A report for a bug report, with no secrets. |
 | `activity [n]` | The last n tool calls (default 30). |
 | `chatgpt [--local]` | HTTP server and public tunnel for ChatGPT on the web, in the terminal; Ctrl+C stops it. |
-| `chatgpt --background\|--status\|--stop [--json]` | The same in the background (the panel's ChatGPT screen). *1.4 beta.* |
+| `chatgpt --background\|--status\|--stop [--json]` | The same in the background (the panel's ChatGPT screen). |
 | `update [--json]`, `update --check [--json]` | Install the latest release; or only report. `--channel beta\|stable` also sets the update channel. |
 | `clients [--json]` | The AI apps on this computer and whether they are connected. |
 | `connect <app> [--json]`, `disconnect <app> [--json]` | `claude-desktop`, `claude-code`, `codex`, `cursor`, `vscode`, `windsurf`, `lm-studio`. |
@@ -195,7 +195,7 @@ node ~/.surehand/ae/server/surehand-ae.mjs <command>
 | `chat --agents --json`, `chat --agent <id>` | The panel's Chat in After Effects (see [docs/chat-in-ae.md](https://github.com/ConformLabs/surehand-mcp/blob/main/docs/chat-in-ae.md)). |
 | `checkpoints [--json] [--project <path>]` | A project's checkpoints (default: the open one). |
 | `checkpoint-diff <id> [--json] [--project <path>]` | What changed since a checkpoint (needs After Effects). |
-| `checkpoint-save [--label <text>] [--project <path>] [--json]` | Save the open project and checkpoint it. *1.4 beta.* |
+| `checkpoint-save [--label <text>] [--project <path>] [--json]` | Save the open project and checkpoint it. |
 | `setup [--force]` | Only install or update the After Effects extension and config. |
 | `--version`, `--help` | |
 

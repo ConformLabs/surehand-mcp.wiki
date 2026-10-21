@@ -1,7 +1,5 @@
 # In-chat views
 
-*New in 1.4.*
-
 In AI apps that show interactive views (MCP Apps; for example Claude Desktop, ChatGPT, VS Code and Cursor), some
 results come with a view right in the chat:
 

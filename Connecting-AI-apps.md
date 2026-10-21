@@ -10,7 +10,7 @@ inside After Effects, see [Chat in After Effects](Chat-in-After-Effects).
 
 In every app the server is called **`surehand-ae`**.
 
-## The quick way: the panel (new in 1.4)
+## The quick way: the panel
 
 1. In After Effects, open **Window › Extensions › Surehand MCP**.
 2. Open the panel menu **☰ › Connect an AI app…**.
@@ -134,7 +134,7 @@ Apps that can only reach a server over HTTP can use `surehand-ae --http` (port 8
 
 ## Skills
 
-Four Agent Skills teach the AI how to work with Surehand well (new in 1.4):
+Four Agent Skills teach the AI how to work with Surehand well:
 
 | Skill | What it teaches |
 |---|---|

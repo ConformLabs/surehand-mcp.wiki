@@ -10,8 +10,6 @@ and that server talks to an extension inside After Effects.
 AI app ──MCP──> surehand-ae server (Node.js) ──localhost──> Surehand extension in After Effects ──> ExtendScript
 ```
 
-*Version 1.4 is in beta; 1.3.4 is the current release. What this wiki marks "new in 1.4" comes with the beta.*
-
 ## What it can do
 
 - **Run any After Effects script.** The AI writes modern JavaScript; Surehand converts it for After Effects'
@@ -22,25 +20,25 @@ AI app ──MCP──> surehand-ae server (Node.js) ──localhost──> Sure
   every tool call is one undo step.
 - **See and measure its work:** rendered frames, contact sheets over time, zoomed regions, difference images,
   exact layer bounds, pixel values.
-- **Prove that a structural change left the render unchanged** (new in 1.4), and un-precompose or deep-duplicate
+- **Prove that a structural change left the render unchanged**, and un-precompose or deep-duplicate
   with every expression rewritten, applied only when the pixels match. See [Proven edits](Proven-edits) and
   [Precomp surgery](Precomp-surgery).
-- **Compare versions of a project** and explain an inherited project (new in 1.4). See
+- **Compare versions of a project** and explain an inherited project. See
   [Project history](Project-history) and [Project X-ray](Project-X-ray).
-- **Check a comp and its render against your delivery spec** before you deliver (new in 1.4). See [Preflight](Preflight).
+- **Check a comp and its render against your delivery spec** before you deliver. See [Preflight](Preflight).
 - **Push worst-case inputs through a template** (long German, Arabic, CJK, huge numbers…) and measure what breaks,
-  without touching your comp (new in 1.4). See [Stress test](Stress-test).
+  without touching your comp. See [Stress test](Stress-test).
 - **Build checked versions:** a version per CSV / JSON row, a version per language from your translators' files, a
-  9:16 or 1:1 by your rules, each one measured (new in 1.4). See
+  9:16 or 1:1 by your rules, each one measured. See
   [Versions, localization and reformat](Versions-localization-and-reformat).
 - **Speed up and hand off renders:** where render time goes, speed-ups kept only when proven identical, a package
-  with a manifest of what the recipient needs, farm chunks proven complete (new in 1.4). See
+  with a manifest of what the recipient needs, farm chunks proven complete. See
   [Render speed, handoff and farms](Render-speed-handoff-and-farms).
 - **Stay under your control:** Full, Ask or Read-only mode, approvals in After Effects, Pause AI, an activity
   log of every call, and safety copies of the project. See [The Surehand panel](The-Surehand-panel).
-- **Chat inside After Effects** with Codex, Claude Code or Antigravity, on your own sign-in (new in 1.4). See
+- **Chat inside After Effects** with Codex, Claude Code or Antigravity, on your own sign-in. See
   [Chat in After Effects](Chat-in-After-Effects).
-- **Show results as views in the chat** in apps that support them (new in 1.4). See [In-chat views](In-chat-views).
+- **Show results as views in the chat** in apps that support them. See [In-chat views](In-chat-views).
 
 ## Where to start
 

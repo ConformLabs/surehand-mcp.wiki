@@ -53,7 +53,7 @@ computer on Windows) so the new program is found.
 The link keeps running, also with the panel closed, until you click **Stop** (☰ › Connect an AI app… ›
 ChatGPT (web) › **Open** › **Stop**) or restart your computer. Keep the computer awake while you use it.
 
-> The ChatGPT screen in the panel is new in 1.4. In version 1.3, and as an alternative in 1.4, double-click
+> As an alternative to the panel's ChatGPT screen, double-click
 > **3. Connect ChatGPT** in the `2. Mac` or `3. Windows` folder of the zip (or run
 > `node ~/.surehand/ae/server/surehand-ae.mjs chatgpt`). It prints the connector address in that window; keep
 > the window open while you use it, and press **Ctrl+C** to stop.

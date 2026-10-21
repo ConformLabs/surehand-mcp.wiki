@@ -6,7 +6,7 @@ overwritten by a restore.
 ## Saving one
 
 - Ask the AI: *"Save a checkpoint labelled before-cleanup."* (`ae_checkpoint` with `action: "save"`)
-- In the panel: **☰ › Checkpoints… › Save one now** (new in 1.4).
+- In the panel: **☰ › Checkpoints… › Save one now**.
 - Before a batch: `ae_batch` or a proof `run` with `checkpoint: true`.
 
 Saving a checkpoint **saves the open project first**, then keeps a timestamped copy of the `.aep`. So the project
@@ -22,7 +22,7 @@ since.
 
 Uninstalling keeps your checkpoints. See [Installing](Installing#uninstalling).
 
-## The Checkpoints screen (new in 1.4)
+## The Checkpoints screen
 
 **☰ › Checkpoints…** lists the checkpoints of the project open in After Effects, newest first, with their label
 and time.

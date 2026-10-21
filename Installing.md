@@ -5,15 +5,12 @@ restart your AI app.
 
 | Way | File on the release page | Best for |
 |---|---|---|
-| Mac installer (new in 1.4) | `Surehand-MCP-<version>.pkg` | Mac users, any AI app |
-| Windows installer (new in 1.4) | `Surehand-MCP-Setup-<version>.exe` | Windows users, any AI app |
+| Mac installer | `Surehand-MCP-<version>.pkg` | Mac users, any AI app |
+| Windows installer | `Surehand-MCP-Setup-<version>.exe` | Windows users, any AI app |
 | Zip with launchers | `Surehand-MCP-<version>.zip` | Mac or Windows, any AI app; also has the test, ChatGPT and uninstall launchers |
 | Claude Desktop extension | `Surehand-MCP.mcpb` | Only Claude Desktop |
 
 Download from [the latest release](https://github.com/ConformLabs/surehand-mcp/releases/latest).
-
-> **Version 1.3.4** (the current release) ships only the zip and the `.mcpb`. The `.pkg`
-> and the Setup `.exe` are new in 1.4.
 
 Use either the `.mcpb` or one of the installers for Claude Desktop, not both.
 
@@ -28,7 +25,7 @@ Use either the `.mcpb` or one of the installers for Claude Desktop, not both.
 - Setup `.exe`: Windows 10 or later, 64-bit.
 - No administrator password or admin rights. Everything goes into your own user account.
 
-## Mac: the .pkg installer (new in 1.4)
+## Mac: the .pkg installer
 
 1. Double-click `Surehand-MCP-<version>.pkg`.
 2. Click through the installer. It installs for your user only. To choose which AI apps to connect, click
@@ -40,7 +37,7 @@ Use either the `.mcpb` or one of the installers for Claude Desktop, not both.
 The package is signed and notarized by Apple. A log of the install is written to
 `~/.surehand/ae/install.log`. If an AI app did not connect, the log says which one and why.
 
-## Windows: the Setup .exe (new in 1.4)
+## Windows: the Setup .exe
 
 1. Double-click `Surehand-MCP-Setup-<version>.exe`.
 2. If Claude Desktop is open, Setup asks you to quit it first (tray icon › **Quit**), then click **OK**.

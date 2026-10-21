@@ -1,7 +1,5 @@
 # Stress test
 
-*New in 1.4.*
-
 A template that looks right with the designer's text can break in an editor's or a client's hands: a long German
 name overflows its box, Arabic comes out left to right, a number shows as `1e+21`. `ae_stress_test` finds that
 before they do. It pushes worst-case inputs through every variable the comp exposes and **measures** each result.

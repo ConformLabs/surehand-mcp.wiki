@@ -1,7 +1,5 @@
 # Proven edits
 
-*New in 1.4.*
-
 Some changes should not change the picture at all: un-precomposing, duplicating a comp deeply, baking or
 collapsing expressions, reordering effects, simplifying a rig. `ae_prove_identical` checks that they didn't, and
 shows where they did.

@@ -1,6 +1,6 @@
 # Preflight spec reference
 
-*New in 1.4.* Every field of the delivery spec that [Preflight](Preflight) reads.
+Every field of the delivery spec that [Preflight](Preflight) reads.
 
 The spec is a JSON object, saved as a `.json` file (pass its path as `spec`) or given inline in the call. **Every
 section and every field is optional.** A check only runs when its section is in the spec. Unknown fields are

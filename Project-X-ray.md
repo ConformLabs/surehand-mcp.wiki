@@ -1,7 +1,5 @@
 # Project X-ray
 
-*New in 1.4.*
-
 Opening someone else's project? Ask the AI to X-ray it: *"X-ray this project and tell me how it's built."*
 
 `ae_project_xray` reads the whole project without changing anything: no undo step, no temporary items, nothing

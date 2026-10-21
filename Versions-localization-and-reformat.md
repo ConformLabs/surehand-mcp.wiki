@@ -1,7 +1,5 @@
 # Versions, localization and reformat
 
-*New in 1.4.*
-
 Three tools that make many comps from one, and check every one of them. Nothing is built in: every format, colour,
 size, margin and limit comes from your data and your rules. When a rule can't be met, the report says FAIL and why;
 the AI doesn't decide for you.

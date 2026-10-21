@@ -5,8 +5,6 @@ Open it with **Window › Extensions › Surehand MCP**. Dock it anywhere, like 
 The panel is where you see what the AI does and decide what it may do. You don't need it open for the AI to
 work: the bridge that connects After Effects to the AI starts by itself with After Effects.
 
-> **New in 1.4.** This page describes the 1.4 panel.
-
 ## What's in the panel
 
 | Part | What it shows |

@@ -1,7 +1,5 @@
 # Precomp surgery
 
-*New in 1.4.*
-
 Inherited projects often need restructuring: a precomp that shouldn't be one, or a comp to copy with all its nested
 precomps *unlinked*. After Effects' own commands and free scripts can drop what the precomp layer did and silently
 break expressions such as `comp("Logo").layer("Title")` or `thisComp.layer(3)`. `ae_precomp_surgery` does it exactly,

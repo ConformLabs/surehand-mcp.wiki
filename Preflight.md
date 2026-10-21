@@ -1,7 +1,5 @@
 # Preflight
 
-*New in 1.4.*
-
 Before you deliver, ask the AI to preflight the comp: *"Preflight the Main comp against delivery-spec.json, and
 the render in /Renders/main.mov too."*
 

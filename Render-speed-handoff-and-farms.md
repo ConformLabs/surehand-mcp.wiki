@@ -1,7 +1,5 @@
 # Render speed, handoff and farms
 
-*New in 1.4.*
-
 Three tools for renders that leave this machine or take too long on it:
 
 | You ask | The tool |

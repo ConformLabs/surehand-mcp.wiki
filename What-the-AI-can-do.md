@@ -52,7 +52,7 @@ app calls the tool directly.
 
 To load every tool up front, use one of these, then restart the AI app:
 
-- The panel: **☰ › Tools the AI sees › All tools** (new in 1.4; in 1.3: **AI tools › Full**).
+- The panel: **☰ › Tools the AI sees › All tools**.
 - Claude Desktop extension (`.mcpb`): **Enable all tools** in its settings.
 - `~/.surehand/ae/config.json`: `"toolProfile": "full"`.
 - Add single tools to the core set: `"toolProfile": "core,ae_import_files,ae_render_queue_start"`.

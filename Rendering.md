@@ -50,7 +50,7 @@ Notes:
 Settings and Output Module dialogs, so the AI can match a delivery spec setting by setting, then confirm by reading
 them back.
 
-## Speed, handoff and farms (new in 1.4)
+## Speed, handoff and farms
 
 - `ae_render_profile` shows where render time goes over the whole timeline and keeps a speed-up only when the picture
   is proven unchanged.

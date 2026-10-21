@@ -10,8 +10,7 @@ Use any 1.4 installer: the Mac `.pkg`, the Windows Setup `.exe`, or **1. Install
 1. Restart After Effects.
 2. Restart your AI apps.
 
-Once 1.4.0 is the latest release, the update button in your current panel also installs it. 1.4 beta versions are
-GitHub pre-releases, which 1.3 doesn't offer, so install a beta with an installer.
+Or update from your current panel: its update installs 1.4 too.
 
 ### What carries over
 
