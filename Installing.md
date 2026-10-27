@@ -10,7 +10,7 @@ restart your AI app.
 | Zip with launchers | `Surehand-MCP-<version>.zip` | Mac or Windows, any AI app; also has the test, ChatGPT and uninstall launchers |
 | Claude Desktop extension | `Surehand-MCP.mcpb` | Only Claude Desktop |
 
-Download from [conformlabs.co/get](https://conformlabs.co/get) or [the latest release](https://github.com/ConformLabs/surehand-mcp/releases/latest).
+Download from [conformlabs.co/downloads](https://conformlabs.co/downloads/#surehand) or [the latest release](https://github.com/ConformLabs/surehand-mcp/releases/latest).
 
 Use either the `.mcpb` or one of the installers for Claude Desktop, not both.
 

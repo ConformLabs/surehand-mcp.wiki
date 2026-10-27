@@ -79,4 +79,4 @@ switch. See [FAQ](FAQ).
 - The stress test measures the inputs it tries, at the chosen frames. See [Stress test](Stress-test).
 - It doesn't generate images and ships no presets or canned looks: it works on your project, by your rules.
 
-Website: [conformlabs.co/get](https://conformlabs.co/get). Source code, releases and issues: [github.com/ConformLabs/surehand-mcp](https://github.com/ConformLabs/surehand-mcp).
+Website: [conformlabs.co/surehand](https://conformlabs.co/surehand/). Source code, releases and issues: [github.com/ConformLabs/surehand-mcp](https://github.com/ConformLabs/surehand-mcp).
